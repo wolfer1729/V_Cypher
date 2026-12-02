@@ -13,6 +13,16 @@ interface Props {
   onCancel?: () => void;
 }
 
+/** Whether the browser can use a zone name. (Its own list may use older aliases such as Asia/Calcutta.) */
+function isUsableZone(zone: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function zoneNames(): string[] {
   try {
     return (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf('timeZone');
@@ -89,13 +99,25 @@ export function BirthForm({ initial, onSubmit, onCancel }: Props) {
     if (year < 1800 || year > 2399) return setError(t.outOfRange);
     const tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(time);
     if (!tm || +tm[1] > 23 || +tm[2] > 59 || +(tm[3] ?? 0) > 59) return setError(t.invalidTime);
-    const la = parseFloat(lat);
-    const lo = parseFloat(lon);
-    if (!Number.isFinite(la) || !Number.isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) return setError(t.invalidPlace);
+    let la = parseFloat(lat);
+    let lo = parseFloat(lon);
+    let zName = zoneName;
+    let pName = placeName;
+    if (!Number.isFinite(la) || !Number.isFinite(lo)) {
+      // Typed a place but didn't tap it: accept an exact name match, otherwise ask to tap one.
+      const exact = hits.find((h) => h.name.toLowerCase() === query.trim().toLowerCase());
+      if (!exact) return setError(hits.length ? t.pickPlace : t.invalidPlace);
+      la = exact.latitude;
+      lo = exact.longitude;
+      zName = exact.zone;
+      pName = [exact.name, exact.admin, exact.country].filter(Boolean).join(', ');
+      pick(exact);
+    }
+    if (Math.abs(la) > 90 || Math.abs(lo) > 180) return setError(t.invalidPlace);
     let zone: Zone;
     if (zoneMode === 'city') {
-      if (!zones.includes(zoneName) && zoneName !== 'UTC') return setError(t.invalidPlace);
-      zone = { kind: 'iana', name: zoneName };
+      if (!isUsableZone(zName)) return setError(t.invalidZone);
+      zone = { kind: 'iana', name: zName };
     } else if (zoneMode === 'lmt') {
       zone = { kind: 'offset', minutes: lo * 4 };
     } else {
@@ -109,7 +131,7 @@ export function BirthForm({ initial, onSubmit, onCancel }: Props) {
       gender,
       local: { year, month, day, hour: +tm[1], minute: +tm[2], second: +(tm[3] ?? 0) },
       place: {
-        name: placeName.trim() || `${la.toFixed(3)}, ${lo.toFixed(3)}`,
+        name: pName.trim() || `${la.toFixed(3)}, ${lo.toFixed(3)}`,
         latitude: la,
         longitude: lo,
         zone,
