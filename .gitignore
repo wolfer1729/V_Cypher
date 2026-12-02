@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+.DS_Store
+
+# Source books and downloads kept in the project root for reference only.
+# They are copyrighted or very large and must never be committed.
+/*.pdf
+/*.txt
+/*.crdownload
+/*.exe
+/*.zip
+/books/
+
+# Installers (e.g. Jagannatha Hora)
+*.exe
+/jh_full_install/
+
+# Personal birth data (Jagannatha Hora files)
+*.jhd
