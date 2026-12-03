@@ -8,18 +8,21 @@ import { BirthForm } from './components/BirthForm';
 import { ChartView } from './components/ChartView';
 import { SettingsView } from './components/SettingsView';
 import { PanchangamView } from './components/PanchangamView';
+import { MatchView } from './components/MatchView';
 
 type View =
   | { name: 'home' }
   | { name: 'form'; input?: BirthInput; savedId?: string }
   | { name: 'chart'; input: BirthInput; savedId?: string }
   | { name: 'panchangam' }
+  | { name: 'matching' }
   | { name: 'settings'; back: View };
 
-type Section = 'jathakam' | 'panchangam';
+type Section = 'jathakam' | 'panchangam' | 'matching';
 
 function sectionOf(v: View): Section | null {
   if (v.name === 'panchangam') return 'panchangam';
+  if (v.name === 'matching') return 'matching';
   if (v.name === 'settings') return null;
   return 'jathakam';
 }
@@ -91,6 +94,7 @@ export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
           [
             ['jathakam', t.navJathakam, { name: 'home' }],
             ['panchangam', t.navPanchangam, { name: 'panchangam' }],
+            ['matching', t.navMatching, { name: 'matching' }],
           ] as [Section, string, View][]
         ).map(([id, label, target]) => (
           <button
@@ -114,6 +118,9 @@ export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
           ) : (
             !failed && <p class="muted">{t.loading}</p>
           ))}
+
+        {view.name === 'matching' &&
+          (ready ? <MatchView charts={charts} settings={prefs.settings} /> : !failed && <p class="muted">{t.loading}</p>)}
 
         {view.name === 'home' && (
           <Home

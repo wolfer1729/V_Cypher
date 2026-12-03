@@ -2,9 +2,18 @@
 
 An offline Vedic astrology (Jyotisha) app in English and Telugu. It installs from the browser on Windows and Android as a Progressive Web App, and after the first visit it works with no internet connection.
 
-**Status: Phase 2 of 5.** The calculation engine, Jathakam (birth chart) and daily Panchangam are done. Marriage matching and predictions come next.
+**Status: Phase 3 of 5.** The calculation engine, Jathakam (birth chart), daily Panchangam and marriage matching are done. Predictions come next.
 
 ## Features
+
+### Marriage matching (Phase 3)
+
+- **Ashtakoota** (Guna Milan, 36 points): Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi, with each partner's classification and the points for each koota
+- Nadi, Bhakoot and Gana doshas, with the commonly applied exceptions (same rasi with different stars, friendly rasi lords, and so on)
+- **Dasa Porutham**, the South Indian 10-point star match: Dinam, Ganam, Mahendram, Stree Deergham, Yoni, Rasi, Rasi lord, Vasya, Rajju and Vedha, with a warning when Rajju or Vedha fails
+- **Kuja dosha** for both charts, counted from the lagna, the Moon and Venus, with the own-sign and exaltation exception and dosha samya when both have it
+- Match two saved charts, or use just the birth star and pada when the birth time is unknown
+- Tables follow Muhurta Chintamani (Vivaha Prakarana) as used in Telugu almanacs. The Yoni, Gana, Graha Maitri and Nadi tables match Jagannatha Hora, and a unit test checks the Graha Maitri table cell by cell
 
 ### Panchangam (Phase 2)
 

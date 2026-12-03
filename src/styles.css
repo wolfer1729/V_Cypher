@@ -995,3 +995,233 @@ button:focus-visible {
     padding: 4px 3px;
   }
 }
+
+/* ---------- Matching ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.match-pickers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.match-pickers .card {
+  margin-bottom: 0;
+}
+
+.match-side h3 {
+  margin: 0 0 10px;
+}
+
+.match-side .row2 {
+  margin-top: 10px;
+}
+
+.match-moon {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.match-swap {
+  justify-self: center;
+  font-size: 1.2rem;
+  min-width: 44px;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 760px) {
+  .match-pickers {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .match-swap {
+    transform: none;
+  }
+}
+
+.match-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.match-score {
+  display: grid;
+  gap: 2px;
+  border-left: 4px solid var(--border);
+}
+
+.match-score .stat-value {
+  font-size: 1.8rem;
+}
+
+.match-score small {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.match-verdict {
+  font-size: 0.9rem;
+}
+
+.verdict-excellent,
+.verdict-good {
+  border-left-color: var(--good);
+}
+
+.verdict-average {
+  border-left-color: var(--accent);
+}
+
+.verdict-poor {
+  border-left-color: var(--bad);
+}
+
+.match .error {
+  margin-bottom: 16px;
+}
+
+.match-table th[scope='row'] {
+  white-space: normal;
+}
+
+.match-table tbody th {
+  background: none;
+  font-weight: 600;
+}
+
+.koota-pair {
+  display: none;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .match-table .col-side {
+    display: none;
+  }
+
+  .koota-pair {
+    display: block;
+  }
+}
+
+.match-table .row-good .num strong {
+  color: var(--good);
+}
+
+.match-table .row-bad .num strong {
+  color: var(--bad);
+}
+
+.match-table tfoot th,
+.match-table tfoot td {
+  border-bottom: 0;
+}
+
+.dosha-reason {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.porutham-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.porutham {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  grid-template-areas:
+    'mark name result'
+    'mark detail result';
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.porutham:last-child {
+  border-bottom: 0;
+}
+
+.porutham-mark {
+  grid-area: mark;
+  font-weight: 700;
+  text-align: center;
+}
+
+.porutham-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.porutham-detail {
+  grid-area: detail;
+  font-size: 0.85rem;
+}
+
+.porutham-result {
+  grid-area: result;
+  font-size: 0.9rem;
+}
+
+.porutham-good .porutham-mark,
+.porutham-good .porutham-result {
+  color: var(--good);
+}
+
+.porutham-medium .porutham-mark,
+.porutham-medium .porutham-result {
+  color: var(--accent);
+}
+
+.porutham-bad .porutham-mark,
+.porutham-bad .porutham-result {
+  color: var(--bad);
+}
+
+.kuja-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .kuja-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.kuja-side h4 {
+  margin: 0 0 4px;
+}
+
+.kuja-status {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--good);
+}
+
+.kuja-status.bad {
+  color: var(--bad);
+}
+
+.kuja-status.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
