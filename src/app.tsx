@@ -7,12 +7,22 @@ import { Home } from './components/Home';
 import { BirthForm } from './components/BirthForm';
 import { ChartView } from './components/ChartView';
 import { SettingsView } from './components/SettingsView';
+import { PanchangamView } from './components/PanchangamView';
 
 type View =
   | { name: 'home' }
   | { name: 'form'; input?: BirthInput; savedId?: string }
   | { name: 'chart'; input: BirthInput; savedId?: string }
+  | { name: 'panchangam' }
   | { name: 'settings'; back: View };
+
+type Section = 'jathakam' | 'panchangam';
+
+function sectionOf(v: View): Section | null {
+  if (v.name === 'panchangam') return 'panchangam';
+  if (v.name === 'settings') return null;
+  return 'jathakam';
+}
 
 export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
   const [prefs, setPrefs] = usePrefs();
@@ -76,8 +86,34 @@ export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
         </div>
       </header>
 
+      <nav class="section-nav" aria-label={t.appName}>
+        {(
+          [
+            ['jathakam', t.navJathakam, { name: 'home' }],
+            ['panchangam', t.navPanchangam, { name: 'panchangam' }],
+          ] as [Section, string, View][]
+        ).map(([id, label, target]) => (
+          <button
+            key={id}
+            type="button"
+            class={sectionOf(view) === id ? 'section-tab on' : 'section-tab'}
+            aria-current={sectionOf(view) === id ? 'page' : undefined}
+            onClick={() => setView(target)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
       <main class="container">
         {failed && <p class="error">{t.ephemerisFailed}</p>}
+
+        {view.name === 'panchangam' &&
+          (ready ? (
+            <PanchangamView place={prefs.panchangPlace} settings={prefs.settings} onPlace={(p) => setPrefs({ ...prefs, panchangPlace: p })} />
+          ) : (
+            !failed && <p class="muted">{t.loading}</p>
+          ))}
 
         {view.name === 'home' && (
           <Home

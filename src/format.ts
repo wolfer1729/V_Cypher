@@ -23,10 +23,15 @@ export function fmtJdDate(jd: number, zone: Zone): string {
   return fmtDate(l.year, l.month, l.day);
 }
 
+/** Clock time in a zone; without seconds it rounds to the nearest minute, as almanacs do. */
 export function fmtJdTime(jd: number | null, zone: Zone, seconds = false): string {
   if (jd === null) return '—';
-  const l = jdToLocal(jd, zone);
-  return seconds ? fmtTime(l.hour, l.minute, l.second) : fmtTime(l.hour, l.minute);
+  if (seconds) {
+    const l = jdToLocal(jd, zone);
+    return fmtTime(l.hour, l.minute, l.second);
+  }
+  const l = jdToLocal(jd + 30 / 86400, zone);
+  return fmtTime(l.hour, l.minute);
 }
 
 export function fmtJdDateTime(jd: number, zone: Zone): string {

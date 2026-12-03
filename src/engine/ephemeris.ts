@@ -138,9 +138,12 @@ export function nextSunEvent(
   }
 }
 
-/** Next moonrise or moonset after `jdUT`. */
+/**
+ * Next moonrise or moonset after `jdUT`. Panchangams time the Moon by the
+ * centre of its disc without refraction (matches Drik Panchang to the minute).
+ */
 export function nextMoonEvent(jdUT: number, lat: number, lon: number, kind: 'rise' | 'set', altitude = 0): number | null {
-  const ev = kind === 'rise' ? RiseTransitFlag.Rise : RiseTransitFlag.Set;
+  const ev = (kind === 'rise' ? RiseTransitFlag.Rise : RiseTransitFlag.Set) | BIT_DISC_CENTER | BIT_NO_REFRACTION;
   try {
     const r = get().calculateRiseTransitSet(jdUT, Planet.Moon, ev, lon, lat, altitude);
     return Number.isFinite(r.time) && r.time > 0 ? r.time : null;

@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { BirthInput } from '../engine/chart';
 import type { Zone } from '../engine/time';
 import { pad2 } from '../engine/time';
 import { useLang } from '../i18n';
-import { searchPlaces, type PlaceHit } from '../places';
+import type { PlaceHit } from '../places';
+import { PlaceHits, hitLabel, usePlaceSearch } from './PlaceSearch';
 
 type ZoneMode = 'city' | 'lmt' | 'offset';
 
@@ -56,38 +57,18 @@ export function BirthForm({ initial, onSubmit, onCancel }: Props) {
     init?.place.zone.kind === 'offset' ? String(init.place.zone.minutes / 60) : '5.5',
   );
   const [query, setQuery] = useState('');
-  const [hits, setHits] = useState<PlaceHit[]>([]);
-  const [searching, setSearching] = useState(false);
+  const { hits, searching } = usePlaceSearch(query);
   const [manual, setManual] = useState(!!init);
   const [error, setError] = useState('');
   const zones = useMemo(zoneNames, []);
-  const seq = useRef(0);
-
-  useEffect(() => {
-    const q = query.trim();
-    if (q.length < 2) {
-      setHits([]);
-      return;
-    }
-    const n = ++seq.current;
-    setSearching(true);
-    const timer = setTimeout(() => {
-      searchPlaces(q)
-        .then((h) => n === seq.current && setHits(h))
-        .catch(() => n === seq.current && setHits([]))
-        .finally(() => n === seq.current && setSearching(false));
-    }, 120);
-    return () => clearTimeout(timer);
-  }, [query]);
 
   const pick = (h: PlaceHit) => {
-    setPlaceName([h.name, h.admin, h.country].filter(Boolean).join(', '));
+    setPlaceName(hitLabel(h));
     setLat(String(h.latitude));
     setLon(String(h.longitude));
     setZoneName(h.zone);
     setZoneMode('city');
     setQuery('');
-    setHits([]);
     setManual(true);
   };
 
@@ -110,7 +91,7 @@ export function BirthForm({ initial, onSubmit, onCancel }: Props) {
       la = exact.latitude;
       lo = exact.longitude;
       zName = exact.zone;
-      pName = [exact.name, exact.admin, exact.country].filter(Boolean).join(', ');
+      pName = hitLabel(exact);
       pick(exact);
     }
     if (Math.abs(la) > 90 || Math.abs(lo) > 180) return setError(t.invalidPlace);
@@ -181,20 +162,7 @@ export function BirthForm({ initial, onSubmit, onCancel }: Props) {
           autocomplete="off"
           aria-label={t.searchPlace}
         />
-        {query.trim().length >= 2 && (
-          <ul class="place-hits" role="listbox">
-            {searching && hits.length === 0 ? <li class="muted">{t.loading}</li> : null}
-            {!searching && hits.length === 0 ? <li class="muted">{t.noMatches}</li> : null}
-            {hits.map((h) => (
-              <li key={`${h.name}-${h.latitude}-${h.longitude}`}>
-                <button type="button" onClick={() => pick(h)}>
-                  <strong>{h.name}</strong>
-                  <span class="muted">{[h.admin, h.country].filter(Boolean).join(', ')}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        <PlaceHits query={query} hits={hits} searching={searching} onPick={pick} />
         {!manual && (
           <button type="button" class="link" onClick={() => setManual(true)}>
             {t.enterManually}

@@ -3,7 +3,7 @@
 // unavailable (private windows, blocked site data).
 
 import { useEffect, useState } from 'preact/hooks';
-import type { BirthInput, Settings } from './engine/chart';
+import type { BirthInput, Place, Settings } from './engine/chart';
 import { DEFAULT_SETTINGS } from './engine/chart';
 import type { Lang } from './i18n';
 
@@ -13,7 +13,16 @@ export interface Prefs {
   lang: Lang;
   style: ChartStyle;
   settings: Settings;
+  /** Place used for the daily Panchangam. */
+  panchangPlace: Place;
 }
+
+export const DEFAULT_PANCHANG_PLACE: Place = {
+  name: 'Hyderabad, Telangana, India',
+  latitude: 17.384,
+  longitude: 78.456,
+  zone: { kind: 'iana', name: 'Asia/Kolkata' },
+};
 
 export interface SavedChart {
   id: string;
@@ -41,7 +50,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-const DEFAULT_PREFS: Prefs = { lang: 'en', style: 'south', settings: DEFAULT_SETTINGS };
+const DEFAULT_PREFS: Prefs = { lang: 'en', style: 'south', settings: DEFAULT_SETTINGS, panchangPlace: DEFAULT_PANCHANG_PLACE };
 
 export function usePersistent<T>(key: string, fallback: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(() => read(key, fallback));

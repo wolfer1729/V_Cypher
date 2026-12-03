@@ -2,9 +2,20 @@
 
 An offline Vedic astrology (Jyotisha) app in English and Telugu. It installs from the browser on Windows and Android as a Progressive Web App, and after the first visit it works with no internet connection.
 
-**Status: Phase 1 of 5.** The calculation engine and Jathakam (birth chart) are done. Panchangam, marriage matching and predictions come next.
+**Status: Phase 2 of 5.** The calculation engine, Jathakam (birth chart) and daily Panchangam are done. Marriage matching and predictions come next.
 
-## Features (Phase 1)
+## Features
+
+### Panchangam (Phase 2)
+
+- Daily Panchangam for any place and date: tithi, nakshatra, yoga and karana with exact end times; vara; Sun and Moon signs
+- Sunrise, sunset, moonrise and moonset
+- Telugu calendar: samvatsara (60-year cycle), ayana, ritu, amanta masa (with adhika masa), paksha, Shaka year
+- Rahu Kalam, Yamagandam, Gulika Kalam, Durmuhurtam, Varjyam; Abhijit, Amrita Kalam, Brahma Muhurtam
+- Month calendar with tithi and nakshatra for each day, highlighting Ekadashi, Purnima, Amavasya and Sankranti
+- Checked against Drik Panchang (Hyderabad): timings agree within 1–2 minutes, and Varjyam and Amrita Kalam match exactly
+
+### Jathakam (Phase 1)
 
 - Birth chart in **South Indian** and **North Indian** styles
 - All 16 **Shodasha Varga** divisional charts, D1 to D60 (BPHS Ch. 6–7)
