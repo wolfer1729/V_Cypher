@@ -9,12 +9,13 @@ import { ChartView } from './components/ChartView';
 import { SettingsView } from './components/SettingsView';
 import { PanchangamView } from './components/PanchangamView';
 import { MatchView } from './components/MatchView';
+import { ForecastView } from './components/ForecastView';
 
 /** Screens inside the Jathakam section. */
 type View =
   { name: 'home' } | { name: 'form'; input?: BirthInput; savedId?: string } | { name: 'chart'; input: BirthInput; savedId?: string };
 
-type Section = 'jathakam' | 'panchangam' | 'matching';
+type Section = 'jathakam' | 'forecast' | 'panchangam' | 'matching';
 
 export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
   const [prefs, setPrefs] = usePrefs();
@@ -95,6 +96,7 @@ export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
         {(
           [
             ['jathakam', t.navJathakam],
+            ['forecast', t.navForecast],
             ['panchangam', t.navPanchangam],
             ['matching', t.navMatching],
           ] as [Section, string][]
@@ -113,6 +115,16 @@ export function App({ ready, failed }: { ready: boolean; failed: boolean }) {
 
       <main class="container">
         {failed && <p class="error">{t.ephemerisFailed}</p>}
+
+        {visited.has('forecast') && (
+          <div hidden={!shown('forecast')}>
+            {ready ? (
+              <ForecastView charts={charts} settings={prefs.settings} place={prefs.panchangPlace} />
+            ) : (
+              !failed && <p class="muted">{t.loading}</p>
+            )}
+          </div>
+        )}
 
         {visited.has('panchangam') && (
           <div hidden={!shown('panchangam')}>

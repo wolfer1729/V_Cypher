@@ -6,7 +6,16 @@ An offline Vedic astrology (Jyotisha) app in English and Telugu. It installs fro
 
 ## Features
 
-### Predictions (Phase 4)
+### Forecast (Phase 4)
+
+A **Forecast** section in plain language, for any saved chart, in English and Telugu:
+
+- **Day**: a simple verdict (Good / Mixed / Take care), what the day holds from the Moon's transit and the day's star (tara bala), Chandrashtama warnings, the running dasha, good times (Amrita Kalam, Abhijit) and times to avoid (Rahu Kalam, Yamagandam, Varjyam, Durmuhurtam)
+- **Month**: what each planet's transit brings (with the dates it changes sign), the best days, days to be careful and Chandrashtama days
+- **Year** (Ugadi to Ugadi): Jupiter, Saturn, Rahu and Ketu for the year, Sade Sati / Ashtama Shani, the dasha periods and what they bring forward, a month-by-month outlook, and the almanac's **Aadayam, Vyayam, Rajapujyam and Avamanam** for your Moon sign
+- **What to do**: practical tips and the traditional remedy for any planet that is troubling you (BPHS Ch. 84 and the antardasha remedy verses)
+- A "Why?" section on every page with the astrology behind it. Transit results follow Phaladeepika Ch. 26, including the vedha (obstruction) rule. Aadayam–Vyayam use the traditional almanac arithmetic with the year's Raja, and are checked against published tables
+
 
 A **Predictions** tab on every chart, with each reading cited to its chapter and verse:
 
