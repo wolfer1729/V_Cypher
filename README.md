@@ -2,7 +2,7 @@
 
 An offline Vedic astrology (Jyotisha) app in English and Telugu. It installs from the browser on Windows and Android as a Progressive Web App, and after the first visit it works with no internet connection.
 
-**Status: Phase 4 of 5.** The calculation engine, Jathakam (birth chart), daily Panchangam, marriage matching and the first set of predictions are done. More prediction sources, then Telugu/PDF export, come next.
+**Status: Phase 4 of 5.** The calculation engine, Jathakam (birth chart), daily Panchangam, marriage matching, predictions and the plain-language Forecast (day, month, year and life) are done. More prediction sources, then Telugu/PDF export, come next.
 
 ## Features
 
@@ -14,6 +14,13 @@ A **Forecast** section in plain language, for any saved chart, in English and Te
 - **Month**: what each planet's transit brings (with the dates it changes sign), the best days, days to be careful and Chandrashtama days
 - **Year** (Ugadi to Ugadi): Jupiter, Saturn, Rahu and Ketu for the year, Sade Sati / Ashtama Shani, the dasha periods and what they bring forward, a month-by-month outlook, and the almanac's **Aadayam, Vyayam, Rajapujyam and Avamanam** for your Moon sign
 - **What to do**: practical tips and the traditional remedy for any planet that is troubling you (BPHS Ch. 84 and the antardasha remedy verses)
+- **Life**: what the birth chart promises for six areas, each with a verdict, plain points, the dasha sub-periods in the next 15 years that bring it forward, tips and a remedy:
+  - *Nature and personal life*: the lagna and Moon sign (Phaladeepika Ch. 9), the lagna lord, the strongest and weakest planet
+  - *Career and work*: the kind of work from the navamsa lord of the 10th lord, counted from the strongest of lagna, Moon and Sun (Phaladeepika Ch. 5, with a modern reading of each list), easy or hard earnings, home or abroad, and through whom money comes
+  - *Money*: the 2nd and 11th houses and the wealth yogas
+  - *Marriage and partner*: the 7th house and its lord, Venus (Jupiter for women), the navamsa, Kuja dosha, a late-marriage indication, the kind of partner, and marriage periods by Phaladeepika 10.13
+  - *Children and home*: the 5th and 4th houses with Jupiter
+  - *Health*: vitality, body areas to look after and periods to take extra care (no lifespan predictions)
 - A "Why?" section on every page with the astrology behind it. Transit results follow Phaladeepika Ch. 26, including the vedha (obstruction) rule. Aadayam–Vyayam use the traditional almanac arithmetic with the year's Raja, and are checked against published tables
 
 

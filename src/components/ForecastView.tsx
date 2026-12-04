@@ -1,3 +1,4 @@
+import type { JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { PLANET_NAMES, SIGNS, WEEKDAYS, type PlanetId } from '../engine/constants';
 import { SAMVATSARAS } from '../engine/calendar';
@@ -20,7 +21,7 @@ import {
   type YMD,
 } from '../engine/forecast';
 import { useLang } from '../i18n';
-import { fmtDate, fmtJdDate, fmtJdTime } from '../format';
+import { fmtDate, fmtHouse, fmtJdDate, fmtJdTime } from '../format';
 import { usePersistent, type SavedChart } from '../store';
 import type { Pair } from '../readings/houses';
 import {
@@ -34,8 +35,27 @@ import {
   TRANSIT_REF,
   transitText,
 } from '../readings/forecast';
+import { LIFE_AREAS, lifeReading, type HouseReport, type LifeArea, type LifePeriod, type LifeReading } from '../engine/life';
+import {
+  AREA_HEADLINE,
+  AREA_NAME,
+  AREA_TIPS,
+  BODY,
+  CAREER_FIELDS,
+  CHILDREN_LINE,
+  HELPER,
+  HOME_LINE,
+  LAGNA_NATURE,
+  LIFE_TOPICS,
+  OCCUPANT,
+  PARTNER,
+  PLANET_GIFT,
+  PLANET_WORK_ON,
+} from '../readings/life';
+import { YOGA_TEXTS } from '../readings/yogas';
 
-type Mode = 'day' | 'month' | 'year';
+type Mode = 'day' | 'month' | 'year' | 'life';
+const LIFE_YEARS = 15;
 
 interface Sel {
   chartId: string | null;
@@ -88,6 +108,8 @@ export function ForecastView({ charts, settings, place }: Props) {
     () => (chart && sel.mode === 'year' ? yearForecast(chart, curYear, place, settings) : null),
     [sel.mode, chart, curYear, place, settings],
   );
+  const lifeF = useMemo(() => (chart && sel.mode === 'life' ? lifeReading(chart, nowJd, LIFE_YEARS) : null), [sel.mode, chart]);
+  const [lifeArea, setLifeArea] = useState<LifeArea>('nature');
 
   if (!saved || !chart) {
     return (
@@ -517,6 +539,259 @@ export function ForecastView({ charts, settings, place }: Props) {
     );
   };
 
+  // ------------------------------------------------------------ life
+  const renderLife = (r: LifeReading) => {
+    const house = (n: number) => fmtHouse(n, lang, t.houseNo);
+    const topics = (h: number) => tx(LIFE_TOPICS[h - 1]);
+    const list = (ids: PlanetId[]) => ids.map(pName).join(', ');
+    const occupantLines = (h: HouseReport, max = 3) =>
+      h.occupants.slice(0, max).map((id) => <li key={`o-${h.house}-${id}`}>{fill(t.occupantLine, { planet: pName(id), what: tx(OCCUPANT[id]) })}</li>);
+    const whyHouse = (h: HouseReport) => (
+      <li key={`wh-${h.house}`}>
+        {fill(t.whyHouse, {
+          house: house(h.house),
+          sign: nm(SIGNS[h.sign]),
+          lord: pName(h.lord),
+          lordHouse: house(h.lordHouse),
+          strength: t.strength[h.lordStrength],
+        })}{' '}
+        {h.occupants.length > 0 && fill(t.whyIn, { list: list(h.occupants) })}{' '}
+        {h.aspectedBy.length > 0 && fill(t.whyAspects, { list: list(h.aspectedBy) })}
+      </li>
+    );
+    const periodList = (ps: LifePeriod[], extra?: (p: LifePeriod) => string) =>
+      ps.length ? (
+        <ul class="fc-points">
+          {ps.map((p, i) => (
+            <li key={i}>
+              {pill(p.tone)} <strong>{periodName(p.period)}</strong>{' '}
+              <span class="muted small">
+                ({shortDate(p.period.start, true)} – {shortDate(p.period.end, true)})
+              </span>
+              {p.now && <span class="chip chip-now">{t.runningNow}</span>}
+              {extra && <span class="muted small"> · {extra(p)}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">{fill(t.noPeriods, { n: LIFE_YEARS })}</p>
+      );
+
+    const tone = r[lifeArea].tone;
+    const remedyPlanet = r[lifeArea].remedy;
+    let points: JSX.Element[] = [];
+    let periods: JSX.Element | null = null;
+    let why: JSX.Element[] = [];
+    let cite = '';
+
+    if (lifeArea === 'nature') {
+      const n = r.nature;
+      points = [
+        <li key="lagna">
+          <strong>{fill(t.natureLagna, { sign: nm(SIGNS[n.lagnaSign]) })}:</strong> {tx(LAGNA_NATURE[n.lagnaSign])}
+        </li>,
+        n.moonSign !== n.lagnaSign ? (
+          <li key="moon">
+            <strong>{fill(t.natureMoon, { sign: nm(SIGNS[n.moonSign]) })}:</strong> {tx(LAGNA_NATURE[n.moonSign])} {t.moonLine[n.moonStrength]}
+          </li>
+        ) : (
+          <li key="moon">{t.moonLine[n.moonStrength]}</li>
+        ),
+        <li key="self">
+          {t.selfLine[n.lagnaLordStrength]} {fill(t.lifeCentres, { topics: topics(n.lagnaLordHouse) })}
+        </li>,
+        <li key="gift">{fill(t.strongPoint, { planet: pName(n.strongest), gift: tx(PLANET_GIFT[n.strongest]) })}</li>,
+        <li key="work">{fill(t.workOn, { planet: pName(n.weakest), what: tx(PLANET_WORK_ON[n.weakest]) })}</li>,
+      ];
+      why = [
+        <li key="wl">
+          {fill(t.whyLagna, { sign: nm(SIGNS[n.lagnaSign]), moon: nm(SIGNS[n.moonSign]), lord: pName(n.lagnaLord), house: house(n.lagnaLordHouse) })}
+        </li>,
+        whyHouse(r.health.lagna),
+      ];
+      cite = 'Phaladeepika 9.1–13';
+    } else if (lifeArea === 'career') {
+      const c = r.career;
+      const f = CAREER_FIELDS[c.fieldLord];
+      points = [
+        <li key="fields">
+          <strong>{t.careerFields}:</strong> {fill(t.todayList, { list: tx(f.modern) })}{' '}
+          <span class="muted">{fill(t.classicList, { list: tx(f.classic) })}</span>
+        </li>,
+        <li key="earn">{t.earn[c.fieldStrength]}</li>,
+        ...(c.place ? [<li key="place">{t.earnPlace[c.place]}</li>] : []),
+        ...(c.helpers.length ? [<li key="help">{fill(t.careerHelp, { who: c.helpers.map((h) => tx(HELPER[h])).join(lang === 'te' ? ', ' : ' or ') })}</li>] : []),
+        ...(c.house.lordHouse !== 10 ? [<li key="link">{fill(t.careerLinked, { topics: topics(c.house.lordHouse) })}</li>] : []),
+        ...occupantLines(c.house),
+        ...(c.house.jupiter && !c.house.occupants.includes('Ju') ? [<li key="ju">{t.jupiterBlesses}</li>] : []),
+      ];
+      periods = periodList(c.periods);
+      why = [
+        <li key="wc">
+          {fill(t.whyCareer, {
+            from: c.from === 'lagna' ? t.lagnaWord : pName(c.from),
+            sign: nm(SIGNS[c.tenthSign]),
+            lord: pName(c.tenthLord),
+            nsign: nm(SIGNS[c.navamsaSign]),
+            field: pName(c.fieldLord),
+            strength: t.strength[c.fieldStrength],
+          })}
+        </li>,
+        whyHouse(c.house),
+      ];
+      cite = 'Phaladeepika 5.1–9';
+    } else if (lifeArea === 'money') {
+      const m = r.money;
+      points = [
+        ...(m.eleventh.lordHouse !== 11 ? [<li key="inc">{fill(t.incomeVia, { topics: topics(m.eleventh.lordHouse) })}</li>] : []),
+        ...(m.second.lordHouse !== 2 ? [<li key="sav">{fill(t.savingsVia, { topics: topics(m.second.lordHouse) })}</li>] : []),
+        ...occupantLines(m.eleventh, 2),
+        ...occupantLines(m.second, 2),
+        ...(m.eleventh.jupiter || m.second.jupiter ? [<li key="ju">{t.jupiterBlesses}</li>] : []),
+        ...(m.yogas.length ? [<li key="yg">{fill(t.wealthYogas, { list: m.yogas.map((y) => tx(YOGA_TEXTS[y].name)).join(', ') })}</li>] : []),
+        ...(m.kemadruma ? [<li key="kd">{t.kemadrumaLine}</li>] : []),
+      ];
+      periods = periodList(m.periods);
+      why = [whyHouse(m.second), whyHouse(m.eleventh)];
+      cite = 'Phaladeepika 6 (yogas)';
+    } else if (lifeArea === 'marriage') {
+      const m = r.marriage;
+      const kujaHow = m.kuja.present ? (m.kuja.cancelled ? `${t.kujaDosha}: ${t.kujaCancelled}.` : t.kujaYes) : t.kujaNo;
+      const d9 = (p: PlanetId, d: typeof m.lordD9) =>
+        d === 'own' || d === 'exalted' ? fill(t.d9Good, { planet: pName(p) }) : d === 'debilitated' ? fill(t.d9Weak, { planet: pName(p) }) : null;
+      const d9Lines = [d9(m.house.lord, m.lordD9), m.karaka !== m.house.lord ? d9(m.karaka, m.karakaD9) : null].filter(Boolean) as string[];
+      points = [
+        <li key="partner">{fill(t.partnerLine, { desc: tx(PARTNER[m.partner]) })}</li>,
+        ...occupantLines(m.house),
+        ...(m.house.lordHouse !== 7 ? [<li key="link">{fill(t.marriageLinked, { topics: topics(m.house.lordHouse) })}</li>] : []),
+        ...(m.late ? [<li key="late">{t.lateMarriage}</li>] : []),
+        ...(m.house.jupiter && !m.house.occupants.includes('Ju') ? [<li key="ju">{t.jupiterBlesses}</li>] : []),
+        <li key="karaka">{fill(t.karakaLine, { planet: pName(m.karaka), strength: t.strength[m.karakaStrength] })}</li>,
+        ...d9Lines.map((x, i) => <li key={`d9${i}`}>{x}</li>),
+        <li key="kuja">{kujaHow}</li>,
+      ];
+      periods = (
+        <>
+          <h4>{t.marriagePeriods}</h4>
+          {periodList(m.periods, (p) => {
+            const reasons = m.periods.find((x) => x.period === p.period)?.reasons ?? [];
+            return `${pName(p.period.lord)}: ${reasons.map((x) => t.marriageReasons[x]).join(', ')}`;
+          })}
+        </>
+      );
+      why = [
+        whyHouse(m.house),
+        <li key="kuja">
+          {fill(t.whyKuja, { a: house(m.kuja.fromLagna), b: house(m.kuja.fromMoon), c: house(m.kuja.fromVenus) })} {t.kujaRule}
+        </li>,
+        <li key="timing">{t.whyTiming}</li>,
+      ];
+      cite = 'Phaladeepika 10.1–15 (timing 10.13)';
+    } else if (lifeArea === 'family') {
+      const f = r.family;
+      points = [
+        <li key="ch">
+          <strong>{t.childrenHead}:</strong> {tx(CHILDREN_LINE[f.children.tone])}
+        </li>,
+        ...occupantLines(f.children, 2),
+        <li key="home">
+          <strong>{t.homeHead}:</strong> {tx(HOME_LINE[f.home.tone])}
+        </li>,
+        ...occupantLines(f.home, 2),
+      ];
+      periods = (
+        <>
+          <h4>{t.childPeriods}</h4>
+          {periodList(f.childPeriods)}
+          <h4>{t.homePeriods}</h4>
+          {periodList(f.homePeriods)}
+        </>
+      );
+      why = [whyHouse(f.children), whyHouse(f.home)];
+      cite = 'Phaladeepika 8; 10.1';
+    } else {
+      const h = r.health;
+      points = [
+        <li key="vit">{t.vitality[h.vitality]}</li>,
+        ...(h.watch.length ? [<li key="watch">{fill(t.watchAreas, { list: h.watch.map((p) => `${tx(BODY[p])} (${pName(p)})`).join('; ') })}</li>] : []),
+        <li key="sixth">{t.sixthLine[h.sixth.tone]}</li>,
+      ];
+      periods = (
+        <>
+          <h4>{t.carePeriods}</h4>
+          {h.carePeriods.length ? periodList(h.carePeriods) : <p class="muted">{fill(t.noCarePeriods, { n: LIFE_YEARS })}</p>}
+        </>
+      );
+      why = [whyHouse(h.lagna), whyHouse(h.sixth)];
+    }
+
+    const tips = AREA_TIPS[lifeArea];
+    return (
+      <>
+        <section class="card">
+          <h3>{t.lifeGlance}</h3>
+          <ul class="life-glance">
+            {LIFE_AREAS.map((a) => (
+              <li key={a}>
+                <button
+                  type="button"
+                  class={a === lifeArea ? 'on' : ''}
+                  aria-pressed={a === lifeArea}
+                  onClick={() => {
+                    setLifeArea(a);
+                    requestAnimationFrame(() => document.getElementById('life-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+                  }}
+                >
+                  <span class="life-name">{tx(AREA_NAME[a])}</span>
+                  {pill(r[a].tone)}
+                  <span class="life-head muted small">{tx(AREA_HEADLINE[a][r[a].tone])}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p class="hint">{t.lifePick}</p>
+        </section>
+
+        <section id="life-detail" class={`card fc-verdict fc-${tone}`}>
+          <p class="muted small life-area">{tx(AREA_NAME[lifeArea])}</p>
+          <div class="fc-verdict-head">
+            {pill(tone)}
+            <h3>{tx(AREA_HEADLINE[lifeArea][tone])}</h3>
+          </div>
+          <ul class="fc-points">{points}</ul>
+        </section>
+
+        {lifeArea !== 'nature' && (
+          <section class="card">
+            {lifeArea === 'career' || lifeArea === 'money' ? <h3>{t.keyPeriods}</h3> : null}
+            {periods}
+          </section>
+        )}
+
+        <section class="card">
+          <h3>{t.whatToDo}</h3>
+          <ul class="fc-points">
+            {tips.always.map((x, i) => (
+              <li key={i}>{tx(x)}</li>
+            ))}
+            {tone === 'care' && <li>{tx(tips.care)}</li>}
+            {lifeArea === 'health' && <li>{t.healthDisclaimer}</li>}
+          </ul>
+          {remedyPlanet && remedy(remedyPlanet)}
+        </section>
+
+        <details class="card fc-why">
+          <summary>{t.why}</summary>
+          <ul>
+            {why}
+            {lifeArea !== 'nature' && <li>{fill(t.periodsNote, { n: LIFE_YEARS })}</li>}
+          </ul>
+          {cite && <cite>{cite}</cite>}
+        </details>
+      </>
+    );
+  };
+
   // ------------------------------------------------------------ compute + layout
   const shiftMonth = (n: number) => {
     const m0 = curMonth.year * 12 + curMonth.month - 1 + n;
@@ -538,16 +813,16 @@ export function ForecastView({ charts, settings, place }: Props) {
           </select>
         </label>
         <div class="segmented" role="radiogroup">
-          {(['day', 'month', 'year'] as const).map((m) => (
+          {(['day', 'month', 'year', 'life'] as const).map((m) => (
             <label key={m} class={sel.mode === m ? 'on' : ''}>
               <input type="radio" name="fc-mode" checked={sel.mode === m} onChange={() => setMode(m)} />
-              {m === 'day' ? t.fcToday : m === 'month' ? t.fcMonth : t.fcYear}
+              {m === 'day' ? t.fcToday : m === 'month' ? t.fcMonth : m === 'year' ? t.fcYear : t.fcLife}
             </label>
           ))}
         </div>
       </div>
 
-      <div class="pg-nav fc-nav">
+      {sel.mode !== 'life' && <div class="pg-nav fc-nav">
         {sel.mode === 'day' && (
           <>
             <button type="button" class="btn" aria-label={t.prevDay} onClick={() => setDay(addDays(curDay, -1))}>
@@ -598,13 +873,14 @@ export function ForecastView({ charts, settings, place }: Props) {
             </button>
           </>
         )}
-      </div>
+      </div>}
 
       {dayF && renderDay(dayF)}
       {monthF && renderMonth(monthF)}
       {yearF && renderYear(yearF)}
+      {lifeF && renderLife(lifeF)}
 
-      <p class="hint">{t.forecastNote}</p>
+      <p class="hint">{sel.mode === 'life' ? t.lifeNote : t.forecastNote}</p>
     </div>
   );
 }
