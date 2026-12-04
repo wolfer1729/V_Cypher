@@ -12,7 +12,7 @@ import {
 } from '../engine/matching';
 import { useLang } from '../i18n';
 import { usePersistent, type SavedChart } from '../store';
-import { fmtDate } from '../format';
+import { fmtDate, fmtHouse } from '../format';
 
 /** One side of the match: a saved chart, or just a birth star and pada. */
 type Side = { kind: 'chart'; id: string } | { kind: 'star'; nakshatra: number; pada: number };
@@ -61,8 +61,7 @@ export function MatchView({ charts, settings }: { charts: SavedChart[]; settings
   const ak = bride && groom ? ashtakoota(bride.moon, groom.moon) : null;
   const dp = bride && groom ? dasaPorutham(bride.moon, groom.moon) : null;
 
-  const house = (n: number) =>
-    lang === 'te' ? `${n}${t.houseNo}` : `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} ${t.houseNo}`;
+  const house = (n: number) => fmtHouse(n, lang, t.houseNo);
   const half = (x: number) => (Number.isInteger(x) ? String(x) : `${Math.floor(x)}½`);
 
   const picker = (role: 'bride' | 'groom', side: Side, r: Resolved | null) => {

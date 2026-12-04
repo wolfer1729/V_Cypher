@@ -1225,3 +1225,149 @@ button:focus-visible {
   color: var(--muted);
   font-weight: 400;
 }
+
+/* ---------- Predictions ---------- */
+.notice {
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin: 0 0 16px;
+}
+
+.predictions h3 {
+  margin: 0 0 12px;
+}
+
+.predictions h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.predictions p {
+  margin: 0 0 6px;
+}
+
+.predictions cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.pill-good {
+  color: var(--good);
+}
+
+.yoga-list,
+.reading-list,
+.house-readings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.yoga,
+.house-reading {
+  padding: 12px 0 12px 12px;
+  border-left: 3px solid var(--good);
+  border-bottom: 1px solid var(--border);
+}
+
+.house-reading {
+  border-left-color: var(--border);
+}
+
+.yoga:last-child,
+.house-reading:last-child {
+  border-bottom: 0;
+}
+
+.yoga-hard {
+  border-left-color: var(--bad);
+}
+
+.yoga-cancelled {
+  border-left-color: var(--border);
+}
+
+.yoga-cancelled > p,
+.yoga-cancelled .yoga-head strong {
+  color: var(--muted);
+}
+
+.yoga-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.yoga-formed,
+.yoga-rule {
+  font-size: 0.85rem;
+}
+
+.reading {
+  padding: 8px 0;
+}
+
+.reading.dim {
+  opacity: 0.6;
+}
+
+.reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.all-dashas {
+  margin-top: 8px;
+}
+
+.all-dashas summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.all-dasha {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+.source-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .source-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}

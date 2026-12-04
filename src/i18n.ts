@@ -256,6 +256,38 @@ const en = {
   panchangNote: 'Times are for the selected place. The Hindu day runs from sunrise to the next sunrise.',
   panchangSource:
     'Checked against Drik Panchang for Hyderabad: timings agree within 1–2 minutes. Varjyam and Amrita Kalam use the Muhurta-text ghati tables.',
+  tabPredictions: 'Predictions',
+  predNote:
+    'These readings summarise classical texts in our own words. Each one describes a single factor; the texts themselves say the result changes with the sign, aspects, conjunctions and strength of the planet. Read them as tendencies, not verdicts.',
+  yogasFound: 'Yogas in this chart',
+  noYogas: 'None of the yogas checked here are formed in this chart.',
+  formedBy: 'Formed by',
+  rule: 'Rule',
+  yogaCancelled: 'Cancelled',
+  currentDasha: 'Current dasha',
+  fitsChart: 'Fits this chart',
+  dashaWhen: {
+    always: 'General result',
+    strong: 'When the planet is well placed',
+    weak: 'When the planet is badly placed',
+    rahuGood: 'When Rahu is with a benefic, or in a kendra or trikona',
+    rahuSign: 'When Rahu is in Virgo, Pisces or Scorpio',
+  },
+  placement: {
+    strong: 'Well placed',
+    weak: 'Badly placed',
+    mixed: 'Neither strong nor weak',
+  },
+  placementRule:
+    'Well placed: exalted, moolatrikona, own or a friend’s sign, and not in the 6th, 8th or 12th house. Badly placed: debilitated, in an enemy’s sign, or in the 6th, 8th or 12th.',
+  allDashas: 'Readings for every dasha lord',
+  planetsInHouses: 'Planets in houses',
+  phaladeepika: 'Phaladeepika',
+  bhriguSutras: 'Bhrigu Sutras',
+  sutras: 'sutras',
+  nodesShared: 'Rahu and Ketu share one chapter in the Bhrigu Sutras.',
+  predSources:
+    'Sources: Phaladeepika by Mantreswara (yogas Ch. 6–7, houses Ch. 8, dashas Ch. 19) and the Bhrigu Sutras. Numbers are chapter.verse. Summaries written for this app, not quotations from any translation.',
 };
 
 type Dict = typeof en;
@@ -512,6 +544,38 @@ const te: Dict = {
   panchangNote: 'సమయాలు ఎంచుకున్న ప్రదేశానికి. హిందూ దినం సూర్యోదయం నుండి మరుసటి సూర్యోదయం వరకు.',
   panchangSource:
     'హైదరాబాద్ కోసం దృక్ పంచాంగంతో పోల్చి చూశాం: సమయాలు 1–2 నిమిషాల లోపు సరిపోతాయి. వర్జ్యం, అమృత కాలం ముహూర్త గ్రంథాల ఘటికా పట్టికల ప్రకారం.',
+  tabPredictions: 'ఫలితాలు',
+  predNote:
+    'ఈ ఫలితాలు శాస్త్ర గ్రంథాల సారాంశం, మా మాటల్లో. ప్రతి ఒక్కటి ఒకే అంశాన్ని చెబుతుంది; రాశి, దృష్టి, యుతి, గ్రహ బలాన్ని బట్టి ఫలం మారుతుందని గ్రంథాలే చెబుతాయి. వీటిని సూచనలుగా చూడండి, తీర్పులుగా కాదు.',
+  yogasFound: 'ఈ జాతకంలోని యోగాలు',
+  noYogas: 'ఇక్కడ పరిశీలించిన యోగాలేవీ ఈ జాతకంలో ఏర్పడలేదు.',
+  formedBy: 'ఏర్పరిచే గ్రహాలు',
+  rule: 'నియమం',
+  yogaCancelled: 'భంగం',
+  currentDasha: 'ప్రస్తుత దశ',
+  fitsChart: 'ఈ జాతకానికి వర్తిస్తుంది',
+  dashaWhen: {
+    always: 'సాధారణ ఫలం',
+    strong: 'గ్రహం బలంగా ఉంటే',
+    weak: 'గ్రహం బలహీనంగా ఉంటే',
+    rahuGood: 'రాహువు శుభగ్రహంతో, లేదా కేంద్ర, త్రికోణాల్లో ఉంటే',
+    rahuSign: 'రాహువు కన్య, మీన, వృశ్చికంలో ఉంటే',
+  },
+  placement: {
+    strong: 'బలంగా ఉంది',
+    weak: 'బలహీనంగా ఉంది',
+    mixed: 'బలమూ కాదు, బలహీనమూ కాదు',
+  },
+  placementRule:
+    'బలం: ఉచ్చ, మూలత్రికోణ, స్వక్షేత్రం లేదా మిత్ర క్షేత్రం, 6, 8, 12 స్థానాలు కాక. బలహీనం: నీచ, శత్రు క్షేత్రం, లేదా 6, 8, 12 స్థానాల్లో.',
+  allDashas: 'అన్ని దశాధిపతుల ఫలితాలు',
+  planetsInHouses: 'భావాల్లో గ్రహాలు',
+  phaladeepika: 'ఫలదీపిక',
+  bhriguSutras: 'భృగు సూత్రాలు',
+  sutras: 'సూత్రాలు',
+  nodesShared: 'భృగు సూత్రాల్లో రాహు, కేతువులకు ఒకే అధ్యాయం.',
+  predSources:
+    'ఆధారాలు: మంత్రేశ్వరుని ఫలదీపిక (యోగాలు అ. 6–7, భావాలు అ. 8, దశలు అ. 19), భృగు సూత్రాలు. సంఖ్యలు అధ్యాయం.శ్లోకం. ఈ యాప్ కోసం రాసిన సారాంశాలు, ఏ అనువాదం నుండీ ఉల్లేఖనలు కావు.',
 };
 
 export const DICTS: Record<Lang, Dict> = { en, te };

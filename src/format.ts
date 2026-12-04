@@ -52,3 +52,10 @@ export function fmtYears(years: number, yearDays: number, u: { years: string; mo
 export function fmtCoord(value: number, pos: string, neg: string): string {
   return `${dms(Math.abs(value), false)} ${value >= 0 ? pos : neg}`;
 }
+
+/** "7th house" / "7వ స్థానం". */
+export function fmtHouse(n: number, lang: 'en' | 'te', word: string): string {
+  if (lang === 'te') return `${n}${word}`;
+  const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  return `${n}${suffix} ${word}`;
+}

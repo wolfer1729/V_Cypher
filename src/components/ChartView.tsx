@@ -8,8 +8,9 @@ import { ChartDiagram } from './ChartDiagram';
 import { PlanetTable } from './PlanetTable';
 import { DashaView } from './DashaView';
 import { DetailsView } from './DetailsView';
+import { PredictionsView } from './PredictionsView';
 
-type Tab = 'charts' | 'planets' | 'dasha' | 'details';
+type Tab = 'charts' | 'planets' | 'dasha' | 'predictions' | 'details';
 
 interface Props {
   chart: Chart;
@@ -35,6 +36,7 @@ export function ChartView({ chart, style, onStyle, isSaved, onSave, onEdit, onBa
     ['charts', t.tabCharts],
     ['planets', t.tabPlanets],
     ['dasha', t.tabDasha],
+    ['predictions', t.tabPredictions],
     ['details', t.tabDetails],
   ];
 
@@ -102,6 +104,7 @@ export function ChartView({ chart, style, onStyle, isSaved, onSave, onEdit, onBa
       )}
       {tab === 'planets' && <PlanetTable chart={chart} />}
       {tab === 'dasha' && <DashaView chart={chart} />}
+      {tab === 'predictions' && <PredictionsView chart={chart} />}
       {tab === 'details' && <DetailsView chart={chart} />}
     </div>
   );

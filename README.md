@@ -2,9 +2,18 @@
 
 An offline Vedic astrology (Jyotisha) app in English and Telugu. It installs from the browser on Windows and Android as a Progressive Web App, and after the first visit it works with no internet connection.
 
-**Status: Phase 3 of 5.** The calculation engine, Jathakam (birth chart), daily Panchangam and marriage matching are done. Predictions come next.
+**Status: Phase 4 of 5.** The calculation engine, Jathakam (birth chart), daily Panchangam, marriage matching and the first set of predictions are done. More prediction sources, then Telugu/PDF export, come next.
 
 ## Features
+
+### Predictions (Phase 4)
+
+A **Predictions** tab on every chart, with each reading cited to its chapter and verse:
+
+- **Yogas** found in the chart, from Phaladeepika Ch. 6–7: the five Mahapurusha yogas, Sunapha, Anapha, Durudhara, Kemadruma (with its cancellation), Shubha and Papa Kartari, Amala, Mahabhagya, Gaja Kesari, Sakata, Vasumati, Adhi, the 9th–10th lord Raja yoga, the three kinds of Parivartana, Harsha, Sarala, Vimala and Neecha Bhanga. Each shows the planets that form it, the rule and the result
+- **Current dasha**: the running mahadasha and antardasha with the Phaladeepika Ch. 19 results, marking which verses fit the chart (well or badly placed lord; Rahu's special cases), plus readings for every other dasha lord
+- **Planets in houses**: for each planet, Phaladeepika Ch. 8 and the Bhrigu Sutras side by side
+- The readings are summaries written for this app, in English and Telugu, not quotations from any translation. Each one is a single factor; the texts themselves say the sign, aspects and strength modify it
 
 ### Marriage matching (Phase 3)
 
